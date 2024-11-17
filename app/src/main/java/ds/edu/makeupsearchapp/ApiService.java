@@ -1,6 +1,7 @@
 /**
  * Author : Sahana Baggaon Gajendra
  * email : sahanabaggaongajendra@gmail.com
+ * 
  */
 
 
@@ -12,7 +13,6 @@ import java.util.List;
 import retrofit2.Call;
 import retrofit2.http.GET;
 import retrofit2.http.Query;
-
 
 /**
  * Fetches makeup products based on brand and product type.
