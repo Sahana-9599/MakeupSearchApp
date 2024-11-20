@@ -2,4 +2,8 @@
 <resources>
 
     <style name="Theme.MakeupsearchApp" parent="Theme.AppCompat.Light.NoActionBar" />
+
+    <style name="Theme.MakeupsearchApp.Splash" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/white</item>
+    </style>
 </resources>
