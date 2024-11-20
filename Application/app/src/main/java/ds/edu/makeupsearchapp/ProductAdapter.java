@@ -56,10 +56,18 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
     @Override
     public void onBindViewHolder(@NonNull ProductViewHolder holder, int position) {
         Product product = products.get(position);
-        holder.tvName.setText(product.getName());
-        holder.tvPrice.setText("$" + product.getPrice());
+        String name = product.getName();
+        String price = product.getPrice();
+        String imageUrl = product.getImage_link();
 
-        Picasso.get().load(product.getImage_link()).into(holder.ivProduct);
+        holder.tvName.setText(name == null || name.isEmpty() ? "Unnamed product" : name);
+        holder.tvPrice.setText(price == null || price.isEmpty() ? "Price unavailable" : "$" + price);
+
+        Picasso.get()
+                .load(imageUrl)
+                .placeholder(android.R.drawable.ic_menu_gallery)
+                .error(android.R.drawable.ic_menu_report_image)
+                .into(holder.ivProduct);
 
         holder.itemView.setOnClickListener(v -> {
             Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(product.getProduct_link()));
